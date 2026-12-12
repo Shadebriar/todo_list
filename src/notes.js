@@ -8,4 +8,8 @@ function getNotes() {
     return notes;
 }
 
-export { addNote, getNotes };
+function removeNote(id) {
+    notes = notes.filter(note => note.id !== id);
+}
+
+export { addNote, getNotes, removeNote };
