@@ -1,4 +1,5 @@
-import { getNotes } from "./notes";
+import { getNotes } from "./notes.js";
+import { removeNote } from "./notes.js";
 
 // Clear any existing notes before rendering the board.
 function renderBoard() {
@@ -20,6 +21,16 @@ function renderBoard() {
     // Creates a div that represents a note card.
     const noteCard = document.createElement("div");
     noteCard.classList.add("note-card");
+    noteCard.dataset.noteId = note.id; // Sets a data attribute for the note's ID.
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.dataset.action = "delete";
+    deleteButton.addEventListener("click", () => {
+        // Handle delete action
+        removeNote(note.id);
+        renderBoard();
+    });
 
     // Creates an h3 element for the note's name.
     const noteName = document.createElement("h3");
@@ -62,13 +73,11 @@ function renderBoard() {
     noteCard.appendChild(notePriority);
     noteCard.appendChild(noteTasks);
     noteCard.appendChild(noteCompleted);
+    noteCard.appendChild(deleteButton);
 
     // Appends the note card to the board.
     board.appendChild(noteCard);
     });
 };
-
-// Calls the renderBoard function to display the notes on the board.
- renderBoard();
 
  export { renderBoard };
