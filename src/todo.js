@@ -1,4 +1,4 @@
-function createProject (name, description, dueDate, priority, tasks) {
+function createNote (name, description, dueDate, priority, tasks) {
     const id = crypto.randomUUID();
   return {
     id,
@@ -10,4 +10,4 @@ function createProject (name, description, dueDate, priority, tasks) {
     completed: false,
   };
 }
-export { createProject };
+export { createNote };
