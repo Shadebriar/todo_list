@@ -1,3 +1,5 @@
+// notes.js
+
 //Empty array to store notes
 let notes = [];
 //Function to add a note to the array

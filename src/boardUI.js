@@ -1,5 +1,6 @@
 import { getNotes } from "./notes.js";
 import { removeNote } from "./notes.js";
+import { toggleCompleted } from "./notes.js";
 
 // Clear any existing notes before rendering the board.
 function renderBoard() {
@@ -22,13 +23,27 @@ function renderBoard() {
     const noteCard = document.createElement("div");
     noteCard.classList.add("note-card");
     noteCard.dataset.noteId = note.id; // Sets a data attribute for the note's ID.
+    noteCard.classList.toggle("completed", note.completed); // Adds a "completed" class if the note is marked as completed.
 
+
+    // Creates a delete button for the note card.
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "Delete";
+    // Sets a data attribute for the delete button's action.
     deleteButton.dataset.action = "delete";
+    // Adds an event listener to the delete button that removes the note and re-renders the board when clicked.
     deleteButton.addEventListener("click", () => {
-        // Handle delete action
+        // Calls the removeNote function to delete the note with the specified ID.
         removeNote(note.id);
+        renderBoard();
+    });
+
+    const toggleCompletedCheckbox = document.createElement("input");
+    toggleCompletedCheckbox.type = "checkbox";
+    toggleCompletedCheckbox.dataset.action = "toggleCompleted";
+    toggleCompletedCheckbox.checked = note.completed;
+    toggleCompletedCheckbox.addEventListener("change", () => {
+        toggleCompleted(note.id);
         renderBoard();
     });
 
@@ -62,9 +77,6 @@ function renderBoard() {
             noteTasks.appendChild(taskItem);
         });
     }
-    // Creates a p element for the note's completed status.
-    const noteCompleted = document.createElement("p");
-    noteCompleted.textContent = note.completed;
 
     // Appends all the created elements to the note card.
     noteCard.appendChild(noteName);
@@ -72,8 +84,8 @@ function renderBoard() {
     noteCard.appendChild(noteDueDate);
     noteCard.appendChild(notePriority);
     noteCard.appendChild(noteTasks);
-    noteCard.appendChild(noteCompleted);
     noteCard.appendChild(deleteButton);
+    noteCard.appendChild(toggleCompletedCheckbox);
 
     // Appends the note card to the board.
     board.appendChild(noteCard);
