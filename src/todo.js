@@ -10,6 +10,8 @@ function createNote (name, description, dueDate, priority, tasks) {
     priority,
     tasks,
     completed: false,
+    x: 0, 
+    y: 0,
   };
 }
 export { createNote };

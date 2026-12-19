@@ -4,24 +4,16 @@ import { createNote } from './todo.js';
 import { addNote, getNotes, updateNote, removeNote, toggleCompleted, clearCompletedNotes } from './notes.js';
 import { renderBoard } from './boardUI.js';
 
-const firstNote = createNote(
-    "Defeat the Weekly Bug",
-    "Trace why the modal closes early",
-    "2026-12-18",
-    "High",
-    ["Reproduce on click", "Check event bubbling"]
-);
+const addNoteBtn = document.getElementById ('addNoteBtn');
+const noteForm = document.getElementById ('noteForm');
 
-const secondNote = createNote(
-    "Clear Board Layout Quest",
-    "Verify grid spacing on desktop and mobile",
-    "2026-12-16",
-    "Medium",
-    ["Check overflow", "Test empty state"]
-);
+document.querySelector("#addNoteBtn")?.addEventListener("click", () => {
+    if (!noteForm || !addNoteBtn)
+        return;
 
-addNote(firstNote);
-addNote(secondNote);
-toggleCompleted(secondNote.id);
+    noteForm.hidden = false;
+
+    addNoteBtn.hidden = true;
+});
 
 renderBoard();

@@ -8,6 +8,44 @@
     <title>Todo List</title>
 </head>
 <body>
+    <div class="board"></div>
+    <button type ="button" id ="addNoteBtn" aria-label="New Note">+</button>
 
+    <form id = "noteForm" hidden>
+        <label for = "name">Name</label>
+        <input type = "text" name = "name" id = "name" placeholder = "Name:" />
+
+        <label for = "description">Description</label>
+        <input type = "text" name = "description" id = "description" placeholder = "Description:" />
+
+        <label for = "dueDate">Due Date</label>
+        <input type = "date" name = "dueDate" id = "dueDate" />
+
+        <ul>
+            <li>
+                <label for = "priority-low">
+                    <input type = "radio" name = "priority" id = "priority-low" value = "low" checked>
+                    Low
+                </label>
+            </li>
+            <li>
+                <label for = "priority-medium">
+                    <input type = "radio" name = "priority" id = "priority-medium" value = "medium">
+                    Medium
+                </label>
+            </li>
+            <li>
+                <label for = "priority-high">
+                    <input type = "radio" name = "priority" id = "priority-high" value = "high">
+                    High
+                </label>
+            </li>
+        </ul>
+
+        <label for="tasks">Tasks (comma-separated)</label>
+         <input type="text" name="tasks" id="tasks" placeholder="Buy milk, Call vet" />
+
+        <button type = "submit">Save</button>
+    </form>
 </body>
 </html>
